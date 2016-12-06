@@ -29,3 +29,5 @@ java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
 --command download-challenges \
 --well-known-dir /path/to/wellknown --challenge-type DNS01
 ```
+
+See other [example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
