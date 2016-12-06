@@ -58,3 +58,5 @@ Every command returns a JSON object which always contains either `"status":"ok"`
 13. `renew-certificate` - Renew certificate either for existing CSR or for new CSR. Will create a new certificate only if all your certificates will expire after `--max-expiration-time`. `--max-expiration-time` is a time written in milliseconds (By default it is 2592000000 which is equal to 30 days).<br>
      Requires parameters: `--account-key`, `--csr`<br>
      Optional parameters: `--cert-dir`, `--max-expiration-time`, `--force`
+
+See [Example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios) to know how to use these commands.
