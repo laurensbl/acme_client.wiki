@@ -1,1 +1,1 @@
-Get a certificate for domains: `example.com`, `www.example.com`, `admin.example.com`, `www.admin.example.com`
+[Get a certificate for different domains](https://github.com/porunov/acme_client/wiki/Scenario-1:-Get-a-certificate-for-different-domains)
