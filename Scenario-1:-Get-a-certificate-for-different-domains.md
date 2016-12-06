@@ -109,3 +109,5 @@ For example you can use next teqniue:
   ```
   
 10. Done. You should see next files in `/path/to/cert/` directory: `cert.pem`, `chain.pem`, `fullchain.pem`
+
+See other [example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
