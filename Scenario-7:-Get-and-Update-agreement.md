@@ -1,14 +1,14 @@
 To get a URL of the newest agreement which you must agree.
 
 ```
-java -jar acme_client.jar -a /root/account.key --log-dir /root/log/ \
+java -jar acme_client.jar -a /path/to/account.key \
 --command get-agreement-url 
 ```
 
 To agree with the agreement you should provide `--agreement-url` with the URL of the agreement which you agree.
 
 ```
-java -jar acme_client.jar -a /root/account.key --log-dir /root/log/ \
+java -jar acme_client.jar -a /path/to/account.key \
 --command update-agreement \
 --agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
 ```
@@ -16,7 +16,7 @@ java -jar acme_client.jar -a /root/account.key --log-dir /root/log/ \
 To automatically agree with the newest agreement you should skip `--agreement-url` parameter:
 
 ```
-java -jar acme_client.jar -a /root/account.key --log-dir /root/log/ \
+java -jar acme_client.jar -a /path/to/account.key \
 --command update-agreement
 ```
 
