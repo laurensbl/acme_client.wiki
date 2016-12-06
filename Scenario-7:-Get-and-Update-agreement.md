@@ -36,3 +36,5 @@ java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
 --cert-dir /path/to/cert/ --with-agreement-update \
 --agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
 ```
+
+See other [example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
