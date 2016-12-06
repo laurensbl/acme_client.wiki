@@ -20,3 +20,5 @@ java -jar acme_client.jar -a /path/to/account.key -w /root/workdir/ \
 --command renew-certificate --cert-dir /path/to/cert/ --csr /path/to/example.com.csr
 --force
 ```
+
+See other [example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
