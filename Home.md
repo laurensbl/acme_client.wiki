@@ -1,21 +1,43 @@
 # Welcome to the acme_client wiki!
 
-Java ACME client application for fully manual certificate installation/management.
-Suitable if you have your own automation tools (ansible, puppet, chef, saltstack...) or you want to automate your certificate management (generate/renew/revoke...) by your own (with your own scripts/programs/crond jobs...).
+[Home](https://github.com/porunov/acme_client/wiki)
 
-## Supported functions:
-1. Account creation  
-2. Retrieve url of the newest agreement.  
-3. Update agreement.  
-4. Add email to existing account.  
-5. Deactivate account.  
-6. Authorize domains.  
-7. Deactivate domain authorization for different domains.  
-8. Download challenges (either HTTP or DNS).  
-9. Verify domains  
-10. Generate certificates  
-11. Download certificate/certificates  
-12. Revoke certificate/certificates  
-13. Renew certificate  
+[How to install acme_client?](https://github.com/porunov/acme_client/wiki/How-to-install-acme_client%3F)
 
-All functions are separated, so you can execute them as needed.
+[How to compile acme_client from sources?](https://github.com/porunov/acme_client/wiki/How-to-compile-acme_client-from-sources%3F)
+
+[Usage](https://github.com/porunov/acme_client/wiki/Usage)
+
+[Options](https://github.com/porunov/acme_client/wiki/Options)
+
+[Commands](https://github.com/porunov/acme_client/wiki/Commands)
+
+[Example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
+
+[Troubleshooting](https://github.com/porunov/acme_client/wiki/Troubleshooting)
+
+<details><summary>Example scenarios</summary><p>
+[Scenario 1: Get a certificate for different domains](https://github.com/porunov/acme_client/wiki/Scenario-1:-Get-a-certificate-for-different-domains)<br>
+
+[Scenario 2: Renew certificate](https://github.com/porunov/acme_client/wiki/Scenario-2:-Renew-certificate)<br> 
+
+[Scenario 3: Revoke certificates](https://github.com/porunov/acme_client/wiki/Scenario-3:-Revoke-certificates)<br>
+
+[Scenario 4: Download certificates](https://github.com/porunov/acme_client/wiki/Scenario-4:-Download-certificates)<br>
+
+[Scenario 5: Download challenges](https://github.com/porunov/acme_client/wiki/Scenario-5:--Download-challenges)<br>
+
+[Scenario 6: Verify domains](https://github.com/porunov/acme_client/wiki/Scenario-6:-Verify-domains)<br>
+
+[Scenario 7: Get and Update agreement](https://github.com/porunov/acme_client/wiki/Scenario-7:-Get-and-Update-agreement)<br>
+
+[Scenario 8: Add an email to your account](https://github.com/porunov/acme_client/wiki/Scenario-8:-Add-an-email-to-your-account)<br>
+
+[Scenario 9: Create an account](https://github.com/porunov/acme_client/wiki/Scenario-9:-Create-an-account)<br>
+
+[Scenario 10: Deactivate domain authorization](https://github.com/porunov/acme_client/wiki/Scenario-10:-Deactivate-domain-authorization)<br>
+
+[Scenario 11: Deactivate an account](https://github.com/porunov/acme_client/wiki/Scenario-11:-Deactivate-an-account)<br>
+
+[Scenario 12: Generate a certificate](https://github.com/porunov/acme_client/wiki/Scenario-12:-Generate-a-certificate)<br>
+</p></details>
