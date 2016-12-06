@@ -9,7 +9,8 @@ To agree with the agreement you should provide `--agreement-url` with the URL of
 
 ```
 java -jar acme_client.jar -a /root/account.key --log-dir /root/log/ \
---command update-agreement --agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
+--command update-agreement \
+--agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
 ```
 
 To automatically agree with the newest agreement you should skip `--agreement-url` parameter:
@@ -23,12 +24,15 @@ Also you can provide `--with-agreement-update` parameter with any of your comman
 
 ```
 java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
---command generate-certificate --csr /path/to/example.com.csr --cert-dir /path/to/cert/ --with-agreement-update
+--command generate-certificate --csr /path/to/example.com.csr \
+--cert-dir /path/to/cert/ --with-agreement-update
 ```
 
 Also you can provide `--agreement-url` with `--with-agreement-update` parameter. For example:
 
 ```
 java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
---command generate-certificate --csr /path/to/example.com.csr --cert-dir /path/to/cert/ --with-agreement-update --agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
+--command generate-certificate --csr /path/to/example.com.csr \
+--cert-dir /path/to/cert/ --with-agreement-update \
+--agreement-url "https://letsencrypt.org/documents/LE-SA-v1.1.1-August-1-2016.pdf"
 ```
