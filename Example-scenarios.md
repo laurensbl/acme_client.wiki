@@ -1,0 +1,1 @@
+Get a certificate for domains: `example.com`, `www.example.com`, `admin.example.com`, `www.admin.example.com`
