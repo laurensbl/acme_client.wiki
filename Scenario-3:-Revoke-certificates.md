@@ -28,3 +28,5 @@ java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
 ---command revoke-certificate \
 --from-time 1480933730000 --to-time 1488711960000
 ```
+
+See other [example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
