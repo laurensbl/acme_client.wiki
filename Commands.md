@@ -33,7 +33,7 @@ Every command returns a JSON object which always contains either `"status":"ok"`
 
 8. `download-challenges` - Download challenges from your authorizations.<br> If you get `"status":"error"` this command may include authorizations' locations from which challenges wasn't been downloaded (`"failed_authorizations_to_download":["https://...", "https://..."]`). You can see  the reason in your log file.<br>
     Requires parameters: `--account-key`<br>
-    Optional parameters: `--domain`<br>
+    Optional parameters: `--domain`, `--challenge-type`<br>
     Must have file in working dir: `authorization_uri_list`
 
 9. `verify-domains` - Check your challenges and verify your domains.<br> If you get `"status":"error"` this command may include domains which were not verified (`"failed_domains":["example.com", "blog.example.com"]`). You can see  the reason in your log file.<br>
