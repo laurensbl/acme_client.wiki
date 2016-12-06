@@ -9,7 +9,7 @@ Every command returns a JSON object which always contains either `"status":"ok"`
     Requires parameters: `--account-key` <br>
     Optional parameters: `--email`
 
-2. `get-agreement-url` - return a JSON object with `agreement_ur` key where value is the most up to date agreement. You must accept agreement if you want to use a service.<br>
+2. `get-agreement-url` - return a JSON object with `agreement_ur` key where value is the most up to date agreement. You must accept agreement if you want to use a service.<br> This command include `agreement_url` into JSON response (I.e. `{"status":"ok", "agreement_url":"https://..."}`).<br>
     Requires parameters: `--account-key`
 
 3. `update-agreement` - accept agreement. If you do not specify `--agreement-url` you will automatically agree with the newest agreement.<br>
