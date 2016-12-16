@@ -13,4 +13,6 @@ If you want to test the client then use a test server:<br>
 
 If you use Letsencrypt's production server for testing you can reach limits which are set by Letsencrypt (or your ACME provider).
 
+See [Example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios) to see basic usage examples.
+
 See [Options](https://github.com/porunov/acme_client/wiki/Options) and [Commands](https://github.com/porunov/acme_client/wiki/Commands) to know how to use it properly
