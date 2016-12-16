@@ -21,7 +21,7 @@
     cp /etc/pki/tls/openssl.cnf openssl.cnf
     ```
     
-  2. Edit your `openssl.cnf` file and change next parameters (you should create your own `[alt_names]`). Add only alternative name to your `[alt_names]`, do not put your main domain (i.e. example.com) into your `[alt_names]`:
+  2. Edit your `openssl.cnf` file and change next parameters (you should create your own `[alt_names]`). Add only alternative names to your `[alt_names]`, do not put your main domain (i.e. example.com) into your `[alt_names]`:
   
     ```
     [ req ]
