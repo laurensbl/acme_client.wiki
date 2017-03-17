@@ -101,7 +101,7 @@ For example you can use next teqniue:
   --command verify-domains -d example.com -d www.example.com -d admin.example.com -d www.admin.example.com
   ```
   
-9. generate a certificates
+9. generate certificates
 
   ```
   java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/ \
