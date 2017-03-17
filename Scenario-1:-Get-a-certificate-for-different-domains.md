@@ -63,36 +63,36 @@
   --well-known-dir /path/to/wellknown --one-dir-for-well-known
   ```
 
-7. Copy your files from /path/to/wellknown directory to your server so that they can be retrivable via the next link:
+7. Copy your files from /path/to/wellknown directory to your server so that they can be retrievable via the next link:
 `http://${domain}/.well-known/acme-challenge/${token}` where `${token}` is a name of a file and `${domain}` is your domain name.<br>
-For example you can use next teqniue:
+For example you can use next technique:
 
-  1. Crete directory for your server and subdirectories for wellknown files
+   1. Crete directory for your server and subdirectories for wellknown files
     
-    ```
-    mkdir -p /tmp/public_html/.well-known/acme-challenge
-    ```
+     ```
+     mkdir -p /tmp/public_html/.well-known/acme-challenge
+     ```
   
-  2. Enter your server directory
+   2. Enter your server directory
     
-    ```
-    cd /tmp/public_html
-    ```
+     ```
+     cd /tmp/public_html
+     ```
     
-  3. Copy your wellknown files into your server location under `.well-known/acme-challenge/`:
+   3. Copy your wellknown files into your server location under `.well-known/acme-challenge/`:
   
-    ```
-    cp /path/to/wellknown/* /tmp/public_html/.well-known/acme-challenge/
-    ```
+     ```
+     cp /path/to/wellknown/* /tmp/public_html/.well-known/acme-challenge/
+     ```
   
-  4. Run your server:
+   4. Run your server:
   
-    ```
-    $(command -v python2 || command -v python2.7 || command -v python2.6) -c \
-    "import BaseHTTPServer, SimpleHTTPServer; \
-    s = BaseHTTPServer.HTTPServer(('', 80), SimpleHTTPServer.SimpleHTTPRequestHandler); \
-    s.serve_forever()"
-    ```
+     ```
+     $(command -v python2 || command -v python2.7 || command -v python2.6) -c \
+     "import BaseHTTPServer, SimpleHTTPServer; \
+     s = BaseHTTPServer.HTTPServer(('', 80), SimpleHTTPServer.SimpleHTTPRequestHandler); \
+     s.serve_forever()"
+     ```
 
 8. verify domains
 
