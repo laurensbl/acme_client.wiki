@@ -2,9 +2,9 @@
 
 ## [Home](https://github.com/porunov/acme_client/wiki)
 
-## [Install acme_client](https://github.com/porunov/acme_client/wiki/How-to-install-acme_client%3F)
+## [Install acme_client](https://github.com/porunov/acme_client/wiki/acme_client-installation)
 
-## [Compile from sources](https://github.com/porunov/acme_client/wiki/How-to-compile-acme_client-from-sources%3F)
+## [Compile from sources](https://github.com/porunov/acme_client/wiki/How-to-compile-acme_client-from-sources)
 
 ## [Usage](https://github.com/porunov/acme_client/wiki/Usage)
 
