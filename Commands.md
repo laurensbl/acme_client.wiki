@@ -45,7 +45,7 @@ Every command returns a JSON object which always contains either `"status":"ok"`
      Requires parameters: `--account-key`, `--csr`<br>
      Optional parameters: `--cert-dir`
 
-11. `download-certificate` - Download your certificates which you have created earlier. If you specify `--newest-only` then you will download only newest certificate. Without that parameter you will download all certificates sorted by expiration date (i.e. `cert_0.pem` is the newest and `cert_15.pem` is the oldest).<br>
+11. `download-certificates` - Download your certificates which you have created earlier. If you specify `--newest-only` then you will download only newest certificate. Without that parameter you will download all certificates sorted by expiration date (i.e. `cert_0.pem` is the newest and `cert_15.pem` is the oldest).<br>
      Requires parameters: `--account-key`<br>
      Optional parameters: `--newest-only`<br>
      Must have a file in working dir: `certificate_uri_list`
