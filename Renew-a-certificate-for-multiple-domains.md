@@ -8,6 +8,8 @@ As in [scenario 1](./Get-a-certificate-for-multiple-domains) PJAC is executed on
 
 The files and subdirectories in `/etc/pjac/` that were generated/made in [scenario 1](./Get-a-certificate-for-multiple-domains) are still there. The certificates were generated ten weeks ago, so the authorizations for the domains will be expired.
 
+Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days. Generating new autorizations every week (or every day) is no problem as there is no limit on the number of authorizations you can have. 
+
 -----
 
 1. Request new challenges and download them:
@@ -30,7 +32,7 @@ The files and subdirectories in `/etc/pjac/` that were generated/made in [scenar
    ```
    The domains are now authorized again.
   
-3. Renew certificate:
+3. Generate new certificate and download it:
 
    ```
    java -jar acme_client.jar --command renew-certificate -a /etc/pjac/account.key

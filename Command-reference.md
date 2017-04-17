@@ -142,7 +142,7 @@ java -jar acme_client.jar --command generate-certificate -a /path/to/account.key
 
 
 ## get-agreement-url
-Returns the URL to the most recent Subscriber Agreement, written to the JSON object (before the status), i.e (`{"agreement_url":"https://...","status":"ok"}`).  
+Returns the URL to the most recent Subscriber Agreement, written to the JSON object (before the status), i.e `{"agreement_url":"https://...","status":"ok"}`.  
 Required options: [`--account-key`](./Option-reference#--account-key--a)
 
 Example:  
