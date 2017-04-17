@@ -1,17 +1,14 @@
-# Welcome to the acme_client wiki!
+## Java ACME Client - Documentation
+Porunov Java ACME Client is a Java CLI management agent designed for manual certificate management utilizing the Automatic Certificate Management Environment (ACME) protocol.
 
-## [Home](https://github.com/porunov/acme_client/wiki)
+ACME is a protocol that a Certificate Authority (CA) and an applicant can use to automate the process of verification and certificate issuance.
 
-## [Install acme_client](https://github.com/porunov/acme_client/wiki/acme_client-installation)
+With this client, each step in the certificate management process is executed separately, so you can control the entire process on a step-by-step basis and integrate it seamlessly in your particular server environment.
 
-## [Compile from sources](https://github.com/porunov/acme_client/wiki/How-to-compile-acme_client-from-sources)
+## [Getting started](./Getting-started)
 
-## [Usage](https://github.com/porunov/acme_client/wiki/Usage)
+## [Usage](./Usage)
 
-## [Options](https://github.com/porunov/acme_client/wiki/Options)
+## [Example scenarios](./Example-scenarios)
 
-## [Commands](https://github.com/porunov/acme_client/wiki/Commands)
-
-## [Example scenarios](https://github.com/porunov/acme_client/wiki/Example-scenarios)
-
-## [Troubleshooting](https://github.com/porunov/acme_client/wiki/Troubleshooting)
+## [Troubleshooting](./Troubleshooting)
