@@ -5,7 +5,7 @@ Requirements:
 * PJAC
 * OpenSSL binaries (https://www.openssl.org/).
 
-PJAC and OpenSSL are executed on the same machine as the webserver serving the domains runs on. We use HTTP01 authentication in this scenario. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/` (domain _example.com_ with aliases for _www.example.com_, _admin.example.com_ and _www.admin.example.com_).
+For simplicity, PJAC and OpenSSL are executed on the same machine as the webserver serving the domains runs on. We use HTTP01 authentication in this scenario. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/` (domain _example.com_, _www.example.com_, _admin.example.com_ and _www.admin.example.com_). ([See the simple way to run webserver on Linux](./Simple-Linux-webserver))
 
 All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL configuration file (`openssl.conf`) was made in that directory. Also, the subdirectories `/etc/pjac/workdir`, `/etc/pjac/certdir` and `/var/www/.well-known/acme-challenge` were made.
 

@@ -8,7 +8,7 @@ As in [scenario 1](./Get-a-certificate-for-multiple-domains) PJAC is executed on
 
 The files and subdirectories in `/etc/pjac/` that were generated/made in [scenario 1](./Get-a-certificate-for-multiple-domains) are still there. The certificates were generated ten weeks ago, so the authorizations for the domains will be expired.
 
-Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days. Generating new autorizations every week (or every day) is no problem as there is no limit on the number of authorizations you can have. 
+Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days (by default). Generating new autorizations every week (or every day) is no problem as there are very high limits for authorizations creation (up to 20 authorizations per second on Let's Encrypt) but make sure that you verify all new authorizations as the limit of pending authorizations isn't high (up to 300 pending authorizations on Let's Encrypt)
 
 -----
 
@@ -22,6 +22,7 @@ Because we use the [renew command](./Command-reference#renew-certificate) here w
    ```
 
    For each domain name a new challenge file is downloaded and saved to the directory `/var/www/.well-known/acme-challenge`.
+   :information_source: New authorizations won't be created in case when you already have verified authorizations for specific domains (verified authorizations will be returned).
 
 2. Verify the challenges:
 

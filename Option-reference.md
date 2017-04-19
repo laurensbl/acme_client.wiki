@@ -20,6 +20,7 @@
 * [--one-dir-for-well-known](#--one-dir-for-well-known)
 * [--server-url, -u](#--server-url--u)
 * [--to-time](#--to-time)
+* [--version, -v](#--version--v)
 * [--well-known-dir](#--well-known-dir)
 * [--with-agreement-update](#--with-agreement-update)
 * [--work-dir, -w](#--work-dir--w)
@@ -63,7 +64,6 @@
 
 ## --help
    Show help.  
-   Default: false
 
 ## --log-dir
    The directory PJAC's log files will be saved to. This option can be used with all commands.  
@@ -93,6 +93,9 @@ Default: `https://acme-v01.api.letsencrypt.org/directory`
 ## --to-time
    [Revoke](./Command-reference#revoke-certificate) all certificates which will expire before this time. The time is specified in milliseconds since the UNIX epoch (January 1, 1970 00:00:00 UTC). See also [--from-time](#--from-time).  
    Default: `9223372036854775807`
+
+## --version, -v
+   Show version of the PJAC.  
 
 ## --well-known-dir
    Directory to save challenge files to.  
