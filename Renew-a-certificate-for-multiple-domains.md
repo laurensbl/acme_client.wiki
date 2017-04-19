@@ -22,8 +22,9 @@ Because we use the [renew command](./Command-reference#renew-certificate) here w
    ```
 
    For each domain name a new challenge file is downloaded and saved to the directory `/var/www/.well-known/acme-challenge`.
-   :information_source: New authorizations won't be created in case when you already have verified authorizations for specific domains (verified authorizations will be returned).
 
+   :information_source: New authorizations won't be created in case when you already have verified authorizations for specific domains (verified authorizations will be returned).
+  
 2. Verify the challenges:
 
    ```
