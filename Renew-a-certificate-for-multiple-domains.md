@@ -43,5 +43,7 @@ The files and subdirectories in `/etc/pjac/` that were generated/made in [scenar
 `chain.pem` and  
 `fullchain.pem`
 
+-----
+
 :information_source: Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days (by default).  
 Generating new authorizations every week (or every day) is no problem as the limits for generation of authorizations are generally very high (Let's Encrypt uses a limit of up to 20 authorizations per second). The limit on pending authorizations is substantially less though (with Let's Encrypt you can have up to 300 pending authorizations), so make sure that you don't generate more authorizations than the limit allows before verifying them. In this scenario we verify only 4 pending authorizations immediately after generating them, so we shouldn't have a problem with hitting authorization limits.
