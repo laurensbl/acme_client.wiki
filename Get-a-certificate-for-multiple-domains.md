@@ -5,9 +5,11 @@ Requirements:
 * PJAC
 * OpenSSL binaries (https://www.openssl.org/).
 
-For simplicity, PJAC and OpenSSL are executed on the same machine as the webserver serving the domains runs on. We use HTTP01 authentication in this scenario. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/` (domain _example.com_, _www.example.com_, _admin.example.com_ and _www.admin.example.com_). ([See the simple way to run webserver on Linux](./Simple-Linux-webserver))
+We use HTTP01 authentication in this scenario. For simplicity, we assume that on the machine PJAC and OpenSSL are executed on we already have a webserver running. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/`.
 
-All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL configuration file (`openssl.conf`) was made in that directory. Also, the subdirectories `/etc/pjac/workdir`, `/etc/pjac/certdir` and `/var/www/.well-known/acme-challenge` were made.
+:information_source: If you don't already have a webserver running see [a simple way to run a webserver on Linux](./Simple-Linux-webserver) for instructions on how to quickly set up a (temporary) webserver.
+
+All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL configuration file (`openssl.conf`) was made in that directory. Also, the subdirectories `/etc/pjac/workdir`, `/etc/pjac/certdir` and `/var/www/.well-known/acme-challenge` were made beforehand.
 
 -----
 
@@ -96,4 +98,6 @@ All files will be saved to `/etc/pjac/` and a copy of the default OpenSSL config
 `chain.pem` and  
 `fullchain.pem`
 
-The certificate will expire in a relative short amount of time. Make sure to renew your certificate in time: [Scenario 2 - Renew a certificate for multiple domains](./Renew-a-certificate-for-multiple-domains).
+-----
+
+:information_source: The certificate will expire in a relative short amount of time. Make sure to renew your certificate in time: [Scenario 2 - Renew a certificate for multiple domains](./Renew-a-certificate-for-multiple-domains).

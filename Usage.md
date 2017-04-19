@@ -18,7 +18,7 @@ To generate a certificate, the following steps have to be taken:
 
 PJAC implements this procedure as follows:
 1. Domain ownership authorization:
-   1. PJAC has separate commands to request generation of new challenges and to download previously generated challenges: [authorize-domains](./Command-reference#authorize-domains) and [download-challenges](./Command-reference#download-challenges);  
+   1. PJAC has separate commands to request authorizations (generation of new challenges) and to download previously generated challenges: [authorize-domains](./Command-reference#authorize-domains) and [download-challenges](./Command-reference#download-challenges);  
    2. [verify-domains](./Command-reference#verify-domains) asks the CA to check the authorization for the domains and, if necessary, renew it.
 
    You can perform each action in the process individually. You can even break each action into multiple steps, e.g. request and download challenges and verify them for each individual domain or a partial set in your set of domains.

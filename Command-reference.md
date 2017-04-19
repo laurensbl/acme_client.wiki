@@ -32,6 +32,8 @@ During execution, PJAC stores information about the downloaded challenges in the
 
 :information_source: Each domain name a certificate is requested for (i.e. the main domain name -aka common name- and alternative domain names) must be authorized and verified, otherwise generation of the certificate will fail. Hence, it's good practice to specify all domains which you use in the Certificate Signing Request (CSR) when executing this command.
 
+:information_source: In case you already have valid authorizations for specific domains, new authorizations won't be generated but previously created (and already verified) challenges will be returned instead for those domains.
+
 Example:  
 ```
 java -jar acme_client.jar --command authorize-domains -a /path/to/account.key
@@ -245,6 +247,8 @@ Verify authorization for specified domains. This command requests the CA to chec
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
 Optional option: [`--domain`](./Option-reference#--domain--d)  
 Needs: `authorization_uri_list`
+
+:information_source: In case authorizations for specific domains are still valid ([authorize-domains](#authorize-domains) returned previously created and already verified challenges), challenge files for those domains won't be checked (retrieved from your webserver) by the CA.
 
 Examples:  
 Verify all domains for which authorization is requested:

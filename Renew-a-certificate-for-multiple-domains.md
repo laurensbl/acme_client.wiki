@@ -8,11 +8,9 @@ As in [scenario 1](./Get-a-certificate-for-multiple-domains) PJAC is executed on
 
 The files and subdirectories in `/etc/pjac/` that were generated/made in [scenario 1](./Get-a-certificate-for-multiple-domains) are still there. The certificates were generated ten weeks ago, so the authorizations for the domains will be expired.
 
-Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days (by default). Generating new autorizations every week (or every day) is no problem as there are very high limits for authorizations creation (up to 20 authorizations per second on Let's Encrypt) but make sure that you verify all new authorizations as the limit of pending authorizations isn't high (up to 300 pending authorizations on Let's Encrypt)
-
 -----
 
-1. Request new challenges and download them:
+1. Request new authorizations and download challenges for them:
 
    ```
    java -jar acme_client.jar --command authorize-domains -a /etc/pjac/account.key
@@ -23,9 +21,7 @@ Because we use the [renew command](./Command-reference#renew-certificate) here w
 
    For each domain name a new challenge file is downloaded and saved to the directory `/var/www/.well-known/acme-challenge`.
 
-   :information_source: New authorizations won't be created in case when you already have verified authorizations for specific domains (verified authorizations will be returned).
-  
-2. Verify the challenges:
+2. Verify the challenges for pending authorizations:
 
    ```
    java -jar acme_client.jar --command verify-domains -a /etc/pjac/account.key
@@ -46,3 +42,6 @@ Because we use the [renew command](./Command-reference#renew-certificate) here w
 `cert.pem`,  
 `chain.pem` and  
 `fullchain.pem`
+
+:information_source: Because we use the [renew command](./Command-reference#renew-certificate) here we can schedule this to run every week (or even every day), the [renew command](./Command-reference#renew-certificate) will only generate a new certificate when the current certificate will expire within 30 days (by default).  
+Generating new authorizations every week (or every day) is no problem as the limits for generation of authorizations are generally very high (Let's Encrypt uses a limit of up to 20 authorizations per second). The limit on pending authorizations is substantially less though (with Let's Encrypt you can have up to 300 pending authorizations), so make sure that you don't generate more authorizations than the limit allows before verifying them. In this scenario we verify only 4 pending authorizations immediately after generating them, so we shouldn't have a problem with hitting authorization limits.

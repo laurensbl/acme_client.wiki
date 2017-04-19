@@ -1,26 +1,24 @@
-This instraction describes how to run a simple Linux webserver to serve well-known files (HTTP01 challenges) in several steps.
+This instruction describes how to run a simple Linux webserver to serve well-known files for HTTP01 challenges in only three steps.
 
-1. Create a webserver directory and a well-known directory
+1. Create a webserver directory and a well-known directory:
 
      ```
      mkdir -p /var/www/.well-known/acme-challenge
      ```
      
-2. Copy your well-known files into the `/var/www/.well-known/acme-challenge` directory.
-
-3. Enter your server directory
+2. Navigate to the server directory:
 
      ```
-     cd /var/www
+     cd /var/www/
      ```
      
-4. Run your server on port 80
+3. Run your server on port 80:
 
      ```
-     $(command -v python2 || command -v python2.7 || command -v python2.6) -c \
-     "import BaseHTTPServer, SimpleHTTPServer; \
-     s = BaseHTTPServer.HTTPServer(('', 80), SimpleHTTPServer.SimpleHTTPRequestHandler); \
-     s.serve_forever()"
+     $(command -v python2 || command -v python2.7 || command -v python2.6) -c
+       "import BaseHTTPServer, SimpleHTTPServer;
+       s = BaseHTTPServer.HTTPServer(('', 80),
+       SimpleHTTPServer.SimpleHTTPRequestHandler); s.serve_forever()"
      ```
      
 :information_source: Press Ctrl + C to stop the server.

@@ -95,7 +95,7 @@ Default: `https://acme-v01.api.letsencrypt.org/directory`
    Default: `9223372036854775807`
 
 ## --version, -v
-   Show version of the PJAC.  
+   Show version information.  
 
 ## --well-known-dir
    Directory to save challenge files to.  
