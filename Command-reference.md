@@ -26,7 +26,7 @@ java -jar acme_client.jar --command add-email -a /path/to/account.key
 ## authorize-domains
 Request authorization for the specified domains, i.e. request generation of new challenges and download them.  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--domain`](./Option-reference#--domain--d)  
-Optional option: [`--challenge-type`](./Option-reference#--challenge-type)
+Optional option: [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)
 
 During execution, PJAC stores information about the downloaded challenges in the file `/path/to/workdir/authorization_uri_list`. This information is used with subsequent operations that involve previously generated challenges: [deactivate-domain-authorization](#deactivate-domain-authorization), [download-challenges](#download-challenges) and [verify-domains](#verify-domains).
 
@@ -59,7 +59,7 @@ java -jar acme_client.jar --command deactivate-account -a /path/to/account.key
 ## deactivate-domain-authorization
 Deactivate all domain authorizations for all or specific domains. Useful if you want to remove/sell one or more domains.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional option: [`--domain`](./Option-reference#--domain--d)  
+Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `authorization_uri_list`
 
 Examples:  
@@ -79,7 +79,7 @@ java -jar acme_client.jar --command deactivate-domain-authorization
 ## download-certificates
 Download previously generated certificates. By default, all existing certificates are downloaded, sorted ascending by expiration date (`cert_0.pem` being the most recent certificate). Use newest-only to download only the most recent certificate.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional option: [`--newest-only`](./Option-reference#--newest-only)  
+Optional option: [`--newest-only`](./Option-reference#--newest-only), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `certificate_uri_list`
 
 Examples:  
@@ -99,7 +99,7 @@ java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/
 ## download-challenges
 Download challenges for previously generated authorizations.  
 Required options: [`--account-key`](./Option-reference#--account-key--a)  
-Optional options: [`--domain`](./Option-reference#--domain--d), [`--challenge-type`](./Option-reference#--challenge-type)  
+Optional options: [`--domain`](./Option-reference#--domain--d), [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)  
 Needs: `authorization_uri_list`
 
 Examples:  
@@ -132,7 +132,7 @@ java -jar acme_client.jar --command download-challenges -a /path/to/account.key
 ## generate-certificate
 Generate a new certificate and download it.  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--csr`](./Option-reference#--csr--c)  
-Optional option: [`--cert-dir`](./Option-reference#--cert-dir)
+Optional option: [`--cert-dir`](./Option-reference#--cert-dir), [`--work-dir`](./Option-reference#--work-dir--w)
 
 During execution, PJAC stores information about the generated certificates in the file `/path/to/workdir/certificate_uri_list`. This information is used with subsequent operations that involve previously generated certificates: [download-certificates](#download-certificates) and [revoke-certificate](#revoke-certificate).
 
@@ -168,7 +168,7 @@ java -jar acme_client.jar --command register -a /path/to/account.key
 ## renew-certificate
 Generate a new certificate and download it, either for an existing CSR or a new CSR. Only generates a new certificate if your most recent certificate will expire within \<max-expiration-time\>, specified in milliseconds. By default it is set to 2592000000 (30 days).  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--csr`](./Option-reference#--csr--c)  
-Optional options: [`--cert-dir`](./Option-reference#--cert-dir), [`--max-expiration-time`](./Option-reference#--max-expiration-time), [`--force`](./Option-reference#--force)
+Optional options: [`--cert-dir`](./Option-reference#--cert-dir), [`--work-dir`](./Option-reference#--work-dir--w), [`--max-expiration-time`](./Option-reference#--max-expiration-time), [`--force`](./Option-reference#--force)
 
 During execution, PJAC stores information about the generated certificates in the file `/path/to/workdir/certificate_uri_list`. This information is used with subsequent operations that involve previously generated certificates: [download-certificates](#download-certificates) and [revoke-certificate](#revoke-certificate).
 
@@ -197,7 +197,7 @@ java -jar acme_client.jar --command renew-certificate -a /path/to/account.key
 ## revoke-certificate
 Revoke certificates. You can revoke either all your certificates or by time criteria. All certificates will be removed which are generated after \<from-time\> and which will be expired by \<to-time\>.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional options: [`--from-time`](./Option-reference#--from-time), [`--to-time`](./Option-reference#--to-time)  
+Optional options: [`--from-time`](./Option-reference#--from-time), [`--to-time`](./Option-reference#--to-time), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `certificate_uri_list`
 
 Examples:  
@@ -245,7 +245,7 @@ java -jar acme_client.jar --command update-agreement -a /path/to/account.key
 ## verify-domains
 Verify authorization for specified domains. This command requests the CA to check the authorization of specified domains and, if authorization is expired, to renew it.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional option: [`--domain`](./Option-reference#--domain--d)  
+Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `authorization_uri_list`
 
 :information_source: In case authorizations for specific domains are still valid ([authorize-domains](#authorize-domains) returned previously created and already verified challenges), challenge files for those domains won't be checked (retrieved from your webserver) by the CA.
