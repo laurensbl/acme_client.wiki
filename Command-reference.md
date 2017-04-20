@@ -91,8 +91,8 @@ java -jar acme_client.jar --command download-certificates -a /path/to/account.ke
 Download all certificates sorted by expiration date:  
 If this command downloads 5 certificates, `cert_0_pem` is the most recent and `cert_4_pem` the oldest certificate.
 ```
-java -jar acme_client.jar -a /path/to/account.key -w /path/to/workdir/
-  --command download-certificates --cert-dir /path/to/certdir/
+java -jar acme_client.jar --command download-certificates -a /path/to/account.key
+  -w /path/to/workdir/ --cert-dir /path/to/certdir/
 ```
 
 
