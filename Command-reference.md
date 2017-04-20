@@ -26,7 +26,7 @@ java -jar acme_client.jar --command add-email -a /path/to/account.key
 ## authorize-domains
 Request authorization for the specified domains, i.e. request generation of challenges and download them. Challenges will only be created for domains that aren't authorized yet. For domains that already have a valid authorization, new authorizations won't be generated but instead previously created (and already verified) challenges will be returned.  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--domain`](./Option-reference#--domain--d)  
-Optional option: [`--challenge-type`](./Option-reference#--challenge-type)
+Optional option: [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)
 
 In case of partial failure (PJAC failed to create/retrieve authorization for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
 `{"failed_domains":["example.com", "blog.example.com"],"status":"error"}`.
@@ -63,7 +63,7 @@ Required option: [`--account-key`](./Option-reference#--account-key--a)
 Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `authorization_uri_list`
 
-In case of partial failure (PJAC failed to deactivate authorization for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+In case of partial failure (PJAC failed to deactivate authorization for some domains but succeeded for other domains) the list of failed authorizations is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
 `{"failed_authorizations":["https://acme-staging.api.letsencrypt.org/acme/authz/O9mvHapsXGnd7Lnt89p8uoEYdAGGFva1seAhp7-6w5k", "https://..."],"status":"error"}`.
 
 Examples:  
@@ -264,7 +264,7 @@ java -jar acme_client.jar --command update-agreement -a /path/to/account.key
 ## verify-domains
 Validate pending authorizations for specified domains, i.e. verify challenges for pending authorizations. Only challenges for domains that aren't authorized yet are verified (retrieved from your webserver by the CA). For domains that already have a valid authorization ([authorize-domains](#authorize-domains) returned previously created and already verified challenges), challenge files won't be checked.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional option: [`--domain`](./Option-reference#--domain--d)  
+Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `authorization_uri_list`
 
 In case of partial failure (PJAC failed to validate authorizations for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
