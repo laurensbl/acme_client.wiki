@@ -20,5 +20,4 @@ This instruction describes how to run a simple Linux webserver to serve well-kno
        s = BaseHTTPServer.HTTPServer(('', 80),
        SimpleHTTPServer.SimpleHTTPRequestHandler); s.serve_forever()"
      ```
-     
-:information_source: Press Ctrl + C to stop the server.
+   Press Ctrl + C to stop the server.

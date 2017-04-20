@@ -24,15 +24,16 @@ java -jar acme_client.jar --command add-email -a /path/to/account.key
 
 
 ## authorize-domains
-Request authorization for the specified domains, i.e. request generation of new challenges and download them.  
+Request authorization for the specified domains, i.e. request generation of challenges and download them. Challenges will only be created for domains that aren't authorized yet. For domains that already have a valid authorization, new authorizations won't be generated but instead previously created (and already verified) challenges will be returned.  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--domain`](./Option-reference#--domain--d)  
-Optional option: [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)
+Optional option: [`--challenge-type`](./Option-reference#--challenge-type)
+
+In case of partial failure (PJAC failed to create/retrieve authorization for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_domains":["example.com", "blog.example.com"],"status":"error"}`.
 
 During execution, PJAC stores information about the downloaded challenges in the file `/path/to/workdir/authorization_uri_list`. This information is used with subsequent operations that involve previously generated challenges: [deactivate-domain-authorization](#deactivate-domain-authorization), [download-challenges](#download-challenges) and [verify-domains](#verify-domains).
 
-:information_source: Each domain name a certificate is requested for (i.e. the main domain name -aka common name- and alternative domain names) must be authorized and verified, otherwise generation of the certificate will fail. Hence, it's good practice to specify all domains which you use in the Certificate Signing Request (CSR) when executing this command.
-
-:information_source: In case you already have valid authorizations for specific domains, new authorizations won't be generated but previously created (and already verified) challenges will be returned instead for those domains.
+:information_source: Each domain name a certificate is requested for (i.e. the main domain name -aka common name- and alternative domain names) must be authorized and verified, otherwise generation of the certificate will fail. Hence, it's good practice to specify all domains which you use in the Certificate Signing Request (CSR) when executing this command, but -in case of a high amount of domains- take care to avoid hitting [rate limits](./Usage#rate-limits). For instance, when requesting a certificate from Let's Encrypt for more than 20 domains it is recommended to perform authorization (authorize command followed by [verify command](#verify-domains)) in blocks of 20 domains each.
 
 Example:  
 ```
@@ -62,6 +63,9 @@ Required option: [`--account-key`](./Option-reference#--account-key--a)
 Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `authorization_uri_list`
 
+In case of partial failure (PJAC failed to deactivate authorization for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_authorizations":["https://acme-staging.api.letsencrypt.org/acme/authz/O9mvHapsXGnd7Lnt89p8uoEYdAGGFva1seAhp7-6w5k", "https://..."],"status":"error"}`.
+
 Examples:  
 Deactivate all authorizations for all domains:
 ```
@@ -81,6 +85,9 @@ Download previously generated certificates. By default, all existing certificate
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
 Optional option: [`--newest-only`](./Option-reference#--newest-only), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `certificate_uri_list`
+
+In case of partial failure (PJAC failed to download some certificates but succeeded for other certificates) the list of failed certificates is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_certificates":["https://acme-staging.api.letsencrypt.org/acme/cert/fa57a3c23a0792f75a15d42b45168fef27fa", "https://..."],"status":"error"}`.
 
 Examples:  
 Download most recent certificate:
@@ -102,6 +109,10 @@ Required options: [`--account-key`](./Option-reference#--account-key--a)
 Optional options: [`--domain`](./Option-reference#--domain--d), [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)  
 Needs: `authorization_uri_list`
 
+In case of partial failure (PJAC failed to download challenges for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_domains":["example.com", "blog.example.com"],"status":"error"}`.  
+This can occur when you failed to [verify](#verify-domains) a challenge, which resulted in the CA setting the state "Invalid" for the authorization.
+
 Examples:  
 Download all HTTP01 challenges for all authorizations for all domains. The challenge for each domain will be placed in a corresponding directory, i.e.  
 `/path/to/wellknown/${domain}/${challenge_token}`:
@@ -109,7 +120,7 @@ Download all HTTP01 challenges for all authorizations for all domains. The chall
 java -jar acme_client.jar --command download-challenges -a /path/to/account.key
   -w /path/to/workdir/ --well-known-dir /path/to/wellknown
 ```
-Download all HTTP01 challenges for all authorizations for domains `example.com`, `www.example.com` and `admin.example.com`. Like in the previous example, the challenges for each domain will be placed in a corresponding directory, i.e.  
+Download all HTTP01 challenges for all authorizations for domains `example.com`, `www.example.com` and `admin.example.com`. As in the previous example, the challenges for each domain will be placed in a corresponding directory, i.e.  
 `/path/to/wellknown/${domain}/${challenge_token}`:
 ```
 java -jar acme_client.jar --command download-challenges -a /path/to/account.key
@@ -144,8 +155,10 @@ java -jar acme_client.jar --command generate-certificate -a /path/to/account.key
 
 
 ## get-agreement-url
-Returns the URL to the most recent Subscriber Agreement, written to the JSON object (before the status), i.e `{"agreement_url":"https://...","status":"ok"}`.  
+Returns the URL to the most recent Subscriber Agreement.  
 Required options: [`--account-key`](./Option-reference#--account-key--a)
+
+The URL is written to the [JSON return value](./Usage#return-values), before the status object, i.e `{"agreement_url":"https://...","status":"ok"}`.
 
 Example:  
 ```
@@ -169,6 +182,8 @@ java -jar acme_client.jar --command register -a /path/to/account.key
 Generate a new certificate and download it, either for an existing CSR or a new CSR. Only generates a new certificate if your most recent certificate will expire within \<max-expiration-time\>, specified in milliseconds. By default it is set to 2592000000 (30 days).  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--csr`](./Option-reference#--csr--c)  
 Optional options: [`--cert-dir`](./Option-reference#--cert-dir), [`--work-dir`](./Option-reference#--work-dir--w), [`--max-expiration-time`](./Option-reference#--max-expiration-time), [`--force`](./Option-reference#--force)
+
+If a new certificates was generated by this command, the status "true" is written  to the [JSON return value](./Usage#return-values), before the status object, i.e. `{"renewed":true,"status":"ok"}`. Otherwise (most recent certificate still has a longer lifetime than \<max-expiration-time\>), the status "false" is written  to the [JSON return value](./Usage#return-values), i.e `{"renewed":false,"status":"ok"}`.
 
 During execution, PJAC stores information about the generated certificates in the file `/path/to/workdir/certificate_uri_list`. This information is used with subsequent operations that involve previously generated certificates: [download-certificates](#download-certificates) and [revoke-certificate](#revoke-certificate).
 
@@ -199,6 +214,9 @@ Revoke certificates. You can revoke either all your certificates or by time crit
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
 Optional options: [`--from-time`](./Option-reference#--from-time), [`--to-time`](./Option-reference#--to-time), [`--work-dir`](./Option-reference#--work-dir--w)  
 Needs: `certificate_uri_list`
+
+In case of partial failure (PJAC failed to revoke some certificates but succeeded for other certificates) the list of failed certificates is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_certificates":["https://acme-staging.api.letsencrypt.org/acme/cert/fa57a3c23a0792f75a15d42b45168fef27fa", "https://..."],"status":"error"}`.
 
 Examples:  
 Revoke all certificates:
@@ -243,12 +261,14 @@ java -jar acme_client.jar --command update-agreement -a /path/to/account.key
 
 
 ## verify-domains
-Verify authorization for specified domains. This command requests the CA to check the authorization of specified domains and, if authorization is expired, to renew it.  
+Validate pending authorizations for specified domains, i.e. verify challenges for pending authorizations. Only challenges for domains that aren't authorized yet are verified (retrieved from your webserver by the CA). For domains that already have a valid authorization ([authorize-domains](#authorize-domains) returned previously created and already verified challenges), challenge files won't be checked.  
 Required option: [`--account-key`](./Option-reference#--account-key--a)  
-Optional option: [`--domain`](./Option-reference#--domain--d), [`--work-dir`](./Option-reference#--work-dir--w)  
+Optional option: [`--domain`](./Option-reference#--domain--d)  
 Needs: `authorization_uri_list`
 
-:information_source: In case authorizations for specific domains are still valid ([authorize-domains](#authorize-domains) returned previously created and already verified challenges), challenge files for those domains won't be checked (retrieved from your webserver) by the CA.
+In case of partial failure (PJAC failed to validate authorizations for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
+`{"failed_domains":["example.com", "blog.example.com"],"status":"error"}`.  
+Note that a challenge cannot be verified twice. If you tried to verify a challenge and it failed, the CA sets the authorization to the state "Invalid". In this case you must generate a new challenge (generate authorization for the domain again).
 
 Examples:  
 Verify all domains for which authorization is requested:

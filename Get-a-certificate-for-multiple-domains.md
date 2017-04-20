@@ -5,7 +5,7 @@ Requirements:
 * PJAC
 * OpenSSL binaries (https://www.openssl.org/).
 
-We use HTTP01 authentication in this scenario. For simplicity, we assume that on the machine PJAC and OpenSSL are executed on we already have a webserver running. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/`.
+Our CA is Let's Encrypt (we don't [specify a server URL](./Option-reference#--server-url--u), so PJAC uses the builtin default of Let's Encrypt's production server). We use HTTP01 authentication in this scenario. For simplicity, we assume that on the machine PJAC and OpenSSL are executed on we already have a webserver running. The webserver is configured to serve content over HTTP (port 80) for all above mentioned domains from a single document root `/var/www/`.
 
 :information_source: If you don't already have a webserver running see [a simple way to run a webserver on Linux](./Simple-Linux-webserver) for instructions on how to quickly set up a (temporary) webserver.
 

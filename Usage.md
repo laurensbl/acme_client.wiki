@@ -1,5 +1,6 @@
 * [General usage notes](#general-usage-notes)
 * [Running the application](#running-the-application)
+* [Rate limits](#rate-limits)
 * [Commands](#commands)
 * [Options](#options)
 
@@ -18,7 +19,7 @@ To generate a certificate, the following steps have to be taken:
 
 PJAC implements this procedure as follows:
 1. Domain ownership authorization:
-   1. PJAC has separate commands to request authorizations (generation of new challenges) and to download previously generated challenges: [authorize-domains](./Command-reference#authorize-domains) and [download-challenges](./Command-reference#download-challenges);  
+   1. PJAC has separate commands to request authorizations (generate challenges) and to download previously generated challenges: [authorize-domains](./Command-reference#authorize-domains) and [download-challenges](./Command-reference#download-challenges);  
    2. [verify-domains](./Command-reference#verify-domains) asks the CA to check the authorization for the domains and, if necessary, renew it.
 
    You can perform each action in the process individually. You can even break each action into multiple steps, e.g. request and download challenges and verify them for each individual domain or a partial set in your set of domains.
@@ -57,8 +58,23 @@ Operations and errors are logged to the file `acme.log`. By default, the log is 
 `/var/log/acme/` (Unix) or  
 `<drive-where-jar-is-located>:\var\log\acme` (Windows).
 
+## Rate limits
+CA's enforce rate limits for issued certificates and certain actions performed against their server. Because PJAC is designed to execute each step in the certificate issuing process separately, you have to take care to avoid hitting those limits.
+
+For instance, at the time of writing this guide Let's Encrypt's production server limits generation of authorizations to up to 20 authorizations per second. The limit on pending (unverified) authorizations is up to 300 pending authorizations. Make sure that you don't generate too many authorizations at once and that you don't generate more authorizations than the limit allows before verifying them. Failed validations are currently limited to 5 failures per account, per hostname, per hour.
+
+Regarding certificates, Let's Encrypt uses o.a. a main limit of 20 certificates per registered domain per week and a limit of 100 domain names per certificate.
+
+Note that these limits may vary between CA's and are subject to change whenever the CA deems it necessary. Not all limits are covered here, see your CA's documentation for an overview of all applicable rate limits. For Let's Encrypt, current rate limits can be found [here](https://letsencrypt.org/docs/rate-limits/).
+
 ## Commands
 See the [command reference](./Command-reference) for an overview of the available commands.
 
 ## Options
-See the [option reference](./Option-reference)  for an overview of the required and optional options.
+If an optional option-parameter is omitted, the default value is used.
+
+The options [`--server-url`](./Option-reference#--server-url--u), [`--log-dir`](./Option-reference#--log-dir), [`--log-level`](./Option-reference#--log-level), [`--with-agreement-update`](./Option-reference#--with-agreement-update) and [`--agreement-url`](./Option-reference#--agreement-url) can be used with all commands.
+
+The options [`--help`](./Option-reference#--help) and [`--version`](./Option-reference#--version--v) can be used without specifying a command, e.g. `java -jar acme_client.jar --help`.
+
+See the [option reference](./Option-reference) for an overview of the available options.
