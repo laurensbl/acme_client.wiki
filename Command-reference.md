@@ -106,7 +106,8 @@ java -jar acme_client.jar --command download-certificates -a /path/to/account.ke
 ## download-challenges
 Download challenges for previously generated authorizations.  
 Required options: [`--account-key`](./Option-reference#--account-key--a)  
-Optional options: [`--domain`](./Option-reference#--domain--d), [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)  
+Optional options: [`--domain`](./Option-reference#--domain--d), [`--challenge-type`](./Option-reference#--challenge-type), [`--work-dir`](./Option-reference#--work-dir--w), [`--well-known-dir`](./Option-reference#--well-known-dir),  
+[`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known)  
 Needs: `authorization_uri_list`
 
 In case of partial failure (PJAC failed to download challenges for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
