@@ -75,6 +75,7 @@ If an optional option-parameter is omitted, the default value is used.
 
 The options [`--server-url`](./Option-reference#--server-url--u), [`--log-dir`](./Option-reference#--log-dir), [`--log-level`](./Option-reference#--log-level), [`--with-agreement-update`](./Option-reference#--with-agreement-update) and [`--agreement-url`](./Option-reference#--agreement-url) can be used with all commands.
 
-The options [`--help`](./Option-reference#--help) and [`--version`](./Option-reference#--version--v) can be used without specifying a command, e.g. `java -jar acme_client.jar --help`.
+The options [`--help`](./Option-reference#--help) and [`--version`](./Option-reference#--version--v) can be used without specifying a command, e.g.  
+`java -jar acme_client.jar --help`.
 
 See the [option reference](./Option-reference) for an overview of the available options.
