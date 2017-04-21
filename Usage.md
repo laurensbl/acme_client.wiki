@@ -63,7 +63,7 @@ CA's enforce rate limits for issued certificates and certain actions performed a
 
 For instance, at the time of writing this guide Let's Encrypt's production server limits generation of authorizations to up to 20 authorizations per second. The limit on pending (unverified) authorizations is up to 300 pending authorizations. Make sure that you don't generate too many authorizations at once and that you don't generate more authorizations than the limit allows before verifying them. Failed validations are currently limited to 5 failures per account, per hostname, per hour.
 
-Regarding certificates, Let's Encrypt uses o.a. a main limit of 20 certificates per registered domain per week and a limit of 100 domain names per certificate.
+Regarding certificates, Let's Encrypt uses i.a. a main limit of 20 certificates per registered domain per week and a limit of 100 domain names per certificate.
 
 Note that these limits may vary between CA's and are subject to change whenever the CA deems it necessary. Not all limits are covered here, see your CA's documentation for an overview of all applicable rate limits. For Let's Encrypt, current rate limits can be found [here](https://letsencrypt.org/docs/rate-limits/).
 
