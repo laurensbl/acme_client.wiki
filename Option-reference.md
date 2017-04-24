@@ -71,7 +71,7 @@ Possible values: `OFF` - no logging; `ERROR` - errors only; `WARN` - errors and 
 Default: `WARN`
 
 ## --max-expiration-time
-Expiration time in milliseconds to use with [renew-certificate](./Command-reference#renew-certificate). A certificate will be renewed only if your most recent existing certificate will expire within \<max-expiration-time\>. By default max-expiration-time is set to 2592000000 milliseconds (30 days).  
+Expiration time in milliseconds to use with [renew-certificate](./Command-reference#renew-certificate). A certificate will be renewed only if your most recent existing certificate will expire within \<max-expiration-time\>. By default max-expiration-time is set to 30 days.  
 Default: `2592000000`
 
 ## --newest-only
@@ -108,6 +108,6 @@ Don't set this parameter if you don't want to agree with stuff you didn't read, 
 
 ## --work-dir, -w
 Directory to save information about authorizations (`authorization_uri_list`) and about generated certificates
-(`certificate_uri_list`) to. These files contain no sensitive information, but they have to be stored for use with later operations.  
+(`certificate_uri_list`) to, for use with later operations. These files contain no sensitive information.  
 If `authorization_uri_list` is lost you need to perform [authorization](./Command-reference#authorize-domains) again and if `certificate_uri_list` is lost PJAC cannot [download certificates](./Command-reference#download-certificates) or check [expiration times](#--max-expiration-time) of previously generated certificates.  
 Default: `/var/acme_work_dir/`
