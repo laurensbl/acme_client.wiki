@@ -26,7 +26,8 @@ java -jar acme_client.jar --command add-email -a /path/to/account.key
 ## authorize-domains
 Request authorization for the specified domains, i.e. request generation of challenges and download them. Challenges will only be created for domains that aren't authorized yet. For domains that already have a valid authorization, new authorizations won't be generated but instead previously created (and already verified) challenges will be returned.  
 Required options: [`--account-key`](./Option-reference#--account-key--a), [`--domain`](./Option-reference#--domain--d)  
-Optional options: [`--challenge-type`](./Option-reference#--challenge-type), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known), [`--well-known-dir`](./Option-reference#--well-known-dir), [`--work-dir`](./Option-reference#--work-dir--w)
+Optional options: [`--challenge-type`](./Option-reference#--challenge-type), [`--dns-digests-dir`](./Option-reference#--dns-digests-dir), [`--one-dir-for-well-known`](./Option-reference#--one-dir-for-well-known),  
+[`--well-known-dir`](./Option-reference#--well-known-dir), [`--work-dir`](./Option-reference#--work-dir--w)
 
 In case of partial failure (PJAC failed to create/retrieve authorization for some domains but succeeded for other domains) the list of failed domains is written to the [JSON return value](./Usage#return-values), before the status object, i.e.  
 `{"failed_domains":["example.com", "blog.example.com"],"status":"error"}`.
